@@ -56,7 +56,12 @@ const categories: Category[] = ['embedded', 'software', 'professional'];
         >
           <!-- Badge (top-right) if available -->
           {cert.badgeUrl && (
-            <div class="absolute top-4 right-4 w-12 h-12 overflow-hidden rounded-lg flex-shrink-0">
+            <button
+              type="button"
+              class="cert-preview-btn absolute top-4 right-4 w-12 h-12 overflow-hidden rounded-lg flex-shrink-0 cursor-pointer transition-transform duration-200 hover:scale-110"
+              data-img={cert.badgeUrl}
+              aria-label={`Preview ${cert.name} certificate`}
+            >
               <img
                 src={cert.badgeUrl}
                 alt={`${cert.name} badge`}
@@ -64,9 +69,9 @@ const categories: Category[] = ['embedded', 'software', 'professional'];
                 height="48"
                 loading="lazy"
                 decoding="async"
-                class="w-full h-full object-contain"
+                class="w-full h-full object-contain pointer-events-none"
               />
-            </div>
+            </button>
           )}
 
           <!-- Fallback badge placeholder icon when no badgeUrl -->
@@ -129,7 +134,48 @@ const categories: Category[] = ['embedded', 'software', 'professional'];
       ))}
     </div>
   </div>
+
+  <!-- Lightbox Dialog -->
+  <dialog
+    id="cert-lightbox"
+    class="backdrop:bg-black/80 p-0 rounded-xl bg-transparent border-0 outline-none fixed m-auto w-full max-w-4xl"
+    style="margin: auto;"
+  >
+    <div class="relative flex flex-col items-end justify-center p-4">
+      <button
+        type="button"
+        id="cert-lightbox-close"
+        aria-label="Close preview"
+        class="mb-4 p-2 cursor-pointer transition-colors duration-200"
+        style="color: rgba(255, 255, 255, 0.7);"
+        onmouseover="this.style.color='rgba(255, 255, 255, 1)'"
+        onmouseout="this.style.color='rgba(255, 255, 255, 0.7)'"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <img
+        id="cert-lightbox-img"
+        src=""
+        alt="Certificate Preview"
+        class="max-h-[85vh] max-w-[90vw] object-contain rounded-lg mx-auto"
+      />
+    </div>
+  </dialog>
 </section>
+
+<style>
+  /* Reset dialog defaults */
+  dialog {
+    background: transparent;
+  }
+  dialog::backdrop {
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(4px);
+  }
+</style>
 
 <script>
   function initCertFilter() {
@@ -164,6 +210,40 @@ const categories: Category[] = ['embedded', 'software', 'professional'];
     });
   }
 
+  function initLightbox() {
+    const dialog = document.getElementById('cert-lightbox') as HTMLDialogElement;
+    const img = document.getElementById('cert-lightbox-img') as HTMLImageElement;
+    const closeBtn = document.getElementById('cert-lightbox-close');
+    const previewBtns = document.querySelectorAll<HTMLButtonElement>('.cert-preview-btn');
+
+    if (!dialog || !img || !closeBtn) return;
+
+    previewBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const src = btn.dataset.img;
+        if (src) {
+          img.src = src;
+          dialog.showModal();
+        }
+      });
+    });
+
+    closeBtn.addEventListener('click', () => dialog.close());
+
+    // Close when clicking outside the image (on the backdrop)
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) {
+        dialog.close();
+      }
+    });
+  }
+
   initCertFilter();
-  document.addEventListener('astro:page-load', initCertFilter);
+  initLightbox();
+  document.addEventListener('astro:page-load', () => {
+    initCertFilter();
+    initLightbox();
+  });
 </script>

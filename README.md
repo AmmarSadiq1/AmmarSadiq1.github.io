@@ -1,43 +1,35 @@
-# Astro Starter Kit: Minimal
+# Ammar.S - Portfolio
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Welcome to my portfolio repository! I am an **Embedded & Control Systems Developer** based in **Lahore, Pakistan**, building real-time, safety-critical embedded systems — from power-constrained aerial robots to high-power EV infrastructure.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## 🚀 About Me
+I'm an Embedded and Control Systems Developer with a background in Electrical Engineering and over 3 years of hands-on firmware experience. My work spans the full embedded stack — from writing bare-metal C on Cortex-M microcontrollers and designing FPGA IP cores in VHDL, to architecting safety-critical firmware for 200kW EV charging infrastructure. I thrive at the intersection of hardware and software, bringing both rigour and creativity to real-time systems where reliability is non-negotiable.
 
-## 🚀 Project Structure
+- **Experience:** 3+ Years
+- **Education:** BS Electrical Engineering from Pakistan Institute of Engineering and Applied Sciences (PIEAS)
+- **Certifications:** 13+ (including credentials in ARM Cortex-M, Embedded Systems, Machine Learning, and C Programming)
 
-Inside of your Astro project, you'll see the following folders and files:
+## 💻 Technical Toolkit
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+- **Languages & HDL:** C, C++, Python, JavaScript/TypeScript, VHDL, Verilog
+- **MCUs & SoCs:** Zynq-7000 SoC, STM32 (Cortex-M), ESP32, Raspberry Pi, Arduino
+- **RTOS & SDKs:** FreeRTOS, Ardupilot, STM32Cube, ESP-IDF, Xilinx IDE, PlatformIO
+- **Protocols & Interfacing:** CAN, Ethernet, AXI4 Bus, I2C, UART, SPI, LVDS, DMA, ADC, JTAG/SWD
+- **Power Electronics & Controls:** 3-Phase Inverter Control, DAB Matrix Converters, SVPWM, PLL, PI Controllers, 6/12-sector Commutation
+- **FPGA & EDA Tools:** Vivado Design Suite, Altium Designer, KiCad, LTspice, Proteus
+- **Safety & Standards:** MISRA C/C++, UL-1998 Functional Safety, MATLAB Polyspace
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## 🌟 Featured Experience
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- **Embedded Software Developer** @ Powersoft19 (Nov 2023 – Present) - Architecting firmware for isolated high power density multi-port power converters for AI data centers and high-power EV charging infrastructure.
+- **Assistant Manager Electronics Design** @ FARIS (Apr 2023 – Oct 2023) - Led electronics design and firmware engineering for avionics test and instrumentation systems.
+- **Intern Electrical Engineer** @ PTPRI (Jun 2022 – Aug 2022) - Worked on control systems and high-fidelity simulation for precision instrumentation.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## 📬 Connect with Me
+- **Email:** mammarsadiq2000@gmail.com
+- **LinkedIn:** [muhammad-ammar-sadiq](https://www.linkedin.com/in/muhammad-ammar-sadiq/)
+- **GitHub:** [AmmarSadiq1](https://github.com/AmmarSadiq1)
+- **Website:** [ammars.me](https://ammars.me)
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+---
+*This portfolio is statically generated using Astro and styled with Tailwind CSS for optimal performance and editorial-grade typography.*
