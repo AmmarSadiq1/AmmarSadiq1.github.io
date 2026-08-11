@@ -91,7 +91,7 @@ export const experiences: Experience[] = [
     location: "Lahore, Pakistan",
     type: "work",
     description:
-      "Architecting firmware for isolated high power density multi-port power converters for AI data centers and high-power EV charging infrastructure.",
+      "Developing firmware for isolated high power density multi-port power converters for AI data centers and high-power EV charging infrastructure.",
     bullets: [
       "Power Electronics & Controls - Co-leading the R&D cycle for 'inversion' and 'power blending' feature of a High Power Density Isolated Multi-port Converter for AI data centers, overseeing GFM and GFL inverter control algorithms implementation, debugging, testing, and maturity.",
       "Firmware Development - Working on miscellaneous features with a team of engineers developing firmware for an Isolated Multi-port Converter.",
