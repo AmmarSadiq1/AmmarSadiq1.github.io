@@ -1,8 +1,22 @@
 ---
+import { getImage } from 'astro:assets';
 import { certifications, certCategories } from '../../data/portfolio.ts';
 
 type Category = 'embedded' | 'software' | 'professional';
 const categories: Category[] = ['embedded', 'software', 'professional'];
+
+const optimizedCerts = await Promise.all(
+  certifications.map(async (cert) => {
+    if (!cert.badge) {
+      return { ...cert, thumbSrc: undefined, fullSrc: undefined };
+    }
+    const [thumb, full] = await Promise.all([
+      getImage({ src: cert.badge, width: 160, format: 'webp', quality: 75 }),
+      getImage({ src: cert.badge, width: 1400, format: 'webp', quality: 85 }),
+    ]);
+    return { ...cert, thumbSrc: thumb.src, fullSrc: full.src };
+  })
+);
 ---
 
 <section
@@ -20,62 +34,62 @@ const categories: Category[] = ['embedded', 'software', 'professional'];
       <div class="w-12 h-0.5 mt-4 mb-8" style="background: var(--accent);"></div>
     </div>
 
-    <!-- Filter tabs -->
-    <div class="flex flex-wrap gap-2 mb-10" role="tablist" aria-label="Filter certifications by category">
+    <!-- Filter buttons -->
+    <div class="flex flex-wrap gap-2 mb-10" role="group" aria-label="Filter certifications by category">
       <button
-        class="cert-filter-btn active font-mono text-xs px-4 py-2 rounded-full border transition-all duration-150"
+        type="button"
+        class="cert-filter-btn font-mono text-xs px-4 py-2 rounded-full border"
         data-filter="all"
-        role="tab"
-        aria-selected="true"
-        style="background: var(--accent); color: var(--bg-base); border-color: var(--accent);"
+        aria-pressed="true"
       >
         All ({certifications.length})
       </button>
       {categories.map(cat => (
         <button
-          class="cert-filter-btn font-mono text-xs px-4 py-2 rounded-full border transition-all duration-150"
+          type="button"
+          class="cert-filter-btn font-mono text-xs px-4 py-2 rounded-full border"
           data-filter={cat}
-          role="tab"
-          aria-selected="false"
-          style="background: transparent; color: var(--text-muted); border-color: var(--border);"
+          aria-pressed="false"
         >
           {certCategories[cat]} ({certifications.filter(c => c.category === cat).length})
         </button>
       ))}
     </div>
 
+    <p id="cert-filter-status" class="sr-only" aria-live="polite"></p>
+
     <!-- Cert cards grid: 1 col mobile, 2 col tablet, 3 col desktop -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6" id="certs-grid">
-      {certifications.map((cert, i) => (
+      {optimizedCerts.map((cert, i) => (
         <article
-          class="reveal cert-card rounded-xl border p-6 flex flex-col transition-all duration-200 relative"
+          class="reveal cert-card card-border-accent rounded-xl border p-6 flex flex-col relative"
           data-category={cert.category}
-          style={`background: var(--bg-surface); border-color: var(--border); transition-delay: ${i * 50}ms;`}
-          onmouseover="this.style.borderColor='var(--accent)'"
-          onmouseout="this.style.borderColor='var(--border)'"
+          style={`background: var(--bg-surface); border-color: var(--border); --reveal-delay: ${i * 50}ms;`}
         >
-          <!-- Badge (top-right) if available -->
-          {cert.badgeUrl && (
+          <!-- Badge thumbnail (top-right) if available -->
+          {cert.thumbSrc && cert.fullSrc && (
             <button
               type="button"
-              class="cert-preview-btn absolute top-4 right-4 w-12 h-12 overflow-hidden rounded-lg flex-shrink-0 cursor-pointer transition-transform duration-200 hover:scale-110"
-              data-img={cert.badgeUrl}
+              class="cert-preview-btn absolute top-4 right-4 w-14 h-10 p-0.5 overflow-hidden rounded-md border flex-shrink-0 cursor-pointer transition-transform duration-200 hover:scale-105 focus-visible:scale-105"
+              style="border-color: var(--border); background: var(--bg-subtle);"
+              data-img={cert.fullSrc}
+              data-title={cert.name}
               aria-label={`Preview ${cert.name} certificate`}
             >
               <img
-                src={cert.badgeUrl}
-                alt={`${cert.name} badge`}
-                width="48"
-                height="48"
+                src={cert.thumbSrc}
+                alt={`${cert.name} thumbnail`}
+                width="56"
+                height="40"
                 loading="lazy"
                 decoding="async"
-                class="w-full h-full object-contain pointer-events-none"
+                class="w-full h-full object-contain pointer-events-none rounded-sm"
               />
             </button>
           )}
 
-          <!-- Fallback badge placeholder icon when no badgeUrl -->
-          {!cert.badgeUrl && (
+          <!-- Fallback badge placeholder icon when no badge -->
+          {!cert.thumbSrc && (
             <div
               class="absolute top-4 right-4 w-10 h-10 rounded-lg flex items-center justify-center"
               style="background: var(--bg-subtle); border: 1px solid var(--border);"
@@ -89,7 +103,7 @@ const categories: Category[] = ['embedded', 'software', 'professional'];
           )}
 
           <!-- Cert content -->
-          <div class="flex-1 pr-12">
+          <div class="flex-1 pr-16">
             <!-- Category label -->
             <span
               class="font-mono text-xs mb-3 inline-block"
@@ -109,7 +123,7 @@ const categories: Category[] = ['embedded', 'software', 'professional'];
             <!-- Issuer + date -->
             <p class="text-xs" style="color: var(--text-muted);">
               {cert.issuer}
-              {cert.date && <span class="ml-2" style="color: var(--border);">· {cert.date}</span>}
+              {cert.date && <span class="ml-2" style="color: var(--text-muted);">· {cert.date}</span>}
             </p>
           </div>
 
@@ -119,10 +133,7 @@ const categories: Category[] = ['embedded', 'software', 'professional'];
               href={cert.credUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="mt-4 text-xs font-semibold transition-colors duration-150 inline-flex items-center gap-1"
-              style="color: var(--accent);"
-              onmouseover="this.style.color='var(--text-primary)'"
-              onmouseout="this.style.color='var(--accent)'"
+              class="verify-link mt-4 text-xs font-semibold inline-flex items-center gap-1"
             >
               Verify Credential
               <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -138,36 +149,31 @@ const categories: Category[] = ['embedded', 'software', 'professional'];
   <!-- Lightbox Dialog -->
   <dialog
     id="cert-lightbox"
-    class="backdrop:bg-black/80 p-0 rounded-xl bg-transparent border-0 outline-none fixed m-auto w-full max-w-4xl"
-    style="margin: auto;"
+    aria-label="Certificate preview"
+    class="p-0 rounded-xl bg-transparent border-0 outline-none fixed inset-0 m-auto w-[min(92vw,56rem)] max-w-none max-h-[92vh] overflow-visible"
   >
-    <div class="relative flex flex-col items-end justify-center p-4">
+    <div id="cert-lightbox-inner" class="relative flex flex-col items-end justify-center p-2 sm:p-4">
       <button
         type="button"
         id="cert-lightbox-close"
         aria-label="Close preview"
-        class="mb-4 p-2 cursor-pointer transition-colors duration-200"
-        style="color: rgba(255, 255, 255, 0.7);"
-        onmouseover="this.style.color='rgba(255, 255, 255, 1)'"
-        onmouseout="this.style.color='rgba(255, 255, 255, 0.7)'"
+        class="lightbox-close-btn mb-3 p-2 rounded-lg cursor-pointer"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18"/>
           <line x1="6" y1="6" x2="18" y2="18"/>
         </svg>
       </button>
       <img
         id="cert-lightbox-img"
-        src=""
-        alt="Certificate Preview"
-        class="max-h-[85vh] max-w-[90vw] object-contain rounded-lg mx-auto"
+        alt=""
+        class="block max-h-[82vh] max-w-full w-auto h-auto object-contain rounded-lg mx-auto"
       />
     </div>
   </dialog>
 </section>
 
 <style>
-  /* Reset dialog defaults */
   dialog {
     background: transparent;
   }
@@ -179,52 +185,58 @@ const categories: Category[] = ['embedded', 'software', 'professional'];
 
 <script>
   function initCertFilter() {
-    const btns = document.querySelectorAll<HTMLButtonElement>('.cert-filter-btn');
+    const group = document.querySelector<HTMLElement>('[aria-label="Filter certifications by category"]');
+    if (!group || group.dataset.certInit) return;
+    group.dataset.certInit = '1';
+
+    const btns = group.querySelectorAll<HTMLButtonElement>('.cert-filter-btn');
     const cards = document.querySelectorAll<HTMLElement>('.cert-card');
+    const status = document.getElementById('cert-filter-status');
 
     btns.forEach(btn => {
       btn.addEventListener('click', () => {
         const filter = btn.dataset.filter ?? 'all';
 
-        // Update button styles
         btns.forEach(b => {
-          const isActive = b === btn;
-          b.setAttribute('aria-selected', isActive ? 'true' : 'false');
-          if (isActive) {
-            b.style.background = 'var(--accent)';
-            b.style.color = 'var(--bg-base)';
-            b.style.borderColor = 'var(--accent)';
-          } else {
-            b.style.background = 'transparent';
-            b.style.color = 'var(--text-muted)';
-            b.style.borderColor = 'var(--border)';
-          }
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
         });
 
-        // Show/hide cards
+        let visibleCount = 0;
         cards.forEach(card => {
           const match = filter === 'all' || card.dataset.category === filter;
           card.style.display = match ? '' : 'none';
+          if (match) visibleCount += 1;
         });
+
+        if (status) {
+          const label = filter === 'all' ? 'all categories' : btn.textContent?.trim() ?? filter;
+          status.textContent = `Showing ${visibleCount} certifications in ${label}.`;
+        }
       });
     });
   }
 
   function initLightbox() {
-    const dialog = document.getElementById('cert-lightbox') as HTMLDialogElement;
-    const img = document.getElementById('cert-lightbox-img') as HTMLImageElement;
+    const dialog = document.getElementById('cert-lightbox') as HTMLDialogElement | null;
+    if (!dialog || dialog.dataset.certInit) return;
+    dialog.dataset.certInit = '1';
+
+    const dialogInner = document.getElementById('cert-lightbox-inner');
+    const img = document.getElementById('cert-lightbox-img') as HTMLImageElement | null;
     const closeBtn = document.getElementById('cert-lightbox-close');
     const previewBtns = document.querySelectorAll<HTMLButtonElement>('.cert-preview-btn');
 
-    if (!dialog || !img || !closeBtn) return;
+    if (!img || !closeBtn) return;
 
     previewBtns.forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
         const src = btn.dataset.img;
+        const title = btn.dataset.title ?? 'Certificate';
         if (src) {
           img.src = src;
+          img.alt = `${title} certificate`;
           dialog.showModal();
         }
       });
@@ -232,11 +244,15 @@ const categories: Category[] = ['embedded', 'software', 'professional'];
 
     closeBtn.addEventListener('click', () => dialog.close());
 
-    // Close when clicking outside the image (on the backdrop)
     dialog.addEventListener('click', (e) => {
-      if (e.target === dialog) {
+      if (e.target === dialog || e.target === dialogInner) {
         dialog.close();
       }
+    });
+
+    dialog.addEventListener('close', () => {
+      img.removeAttribute('src');
+      img.alt = '';
     });
   }
 

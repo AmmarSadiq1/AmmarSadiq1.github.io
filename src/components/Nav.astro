@@ -4,11 +4,11 @@ import ThemeToggle from './ThemeToggle.astro';
 import MobileMenu from './MobileMenu.astro';
 
 const navLinks = [
-  { href: '#about',          label: 'About' },
-  { href: '#experience',     label: 'Experience' },
-  { href: '#skills',         label: 'Skills' },
-  { href: '#certifications', label: 'Certs' },
-  { href: '#contact',        label: 'Contact' },
+  { href: '/#about',          label: 'About' },
+  { href: '/#experience',     label: 'Experience' },
+  { href: '/#skills',         label: 'Skills' },
+  { href: '/#certifications', label: 'Certs' },
+  { href: '/#contact',        label: 'Contact' },
 ];
 ---
 
@@ -19,13 +19,13 @@ const navLinks = [
   <div class="mx-auto max-w-container px-6 md:px-12 h-full flex items-center justify-between">
     <!-- Logo / Name -->
     <a
-      href="#hero"
+      href="/#hero"
       class="font-mono text-sm font-semibold tracking-widest uppercase"
       style="color: var(--accent);"
-      aria-label="Muhammad Ammar Sadiq — Home"
+      aria-label={`${meta.fullName} — Home`}
     >
       {meta.initials}
-      <span class="hidden sm:inline" style="color: var(--text-muted); font-weight: 400;"> / Ammar Sadiq</span>
+      <span class="hidden sm:inline" style="color: var(--text-muted); font-weight: 400;"> / {meta.shortName}</span>
     </a>
 
     <!-- Desktop Nav -->
@@ -33,10 +33,7 @@ const navLinks = [
       {navLinks.map(link => (
         <a
           href={link.href}
-          class="px-3 py-1.5 text-sm font-medium border-b-2 border-transparent transition-colors duration-200"
-          style="color: var(--text-muted); font-family: var(--font-body);"
-          onmouseover="this.style.color='var(--text-primary)'"
-          onmouseout="this.style.color='var(--text-muted)'"
+          class="nav-link px-3 py-1.5 text-sm font-medium border-b-2 border-transparent transition-colors duration-200"
         >
           {link.label}
         </a>
@@ -49,8 +46,7 @@ const navLinks = [
       <a
         href={meta.resumeUrl}
         download
-        class="ml-2 px-4 py-1.5 rounded-lg text-sm font-semibold transition-all duration-150 active:scale-95"
-        style="background: var(--accent); color: var(--bg-base);"
+        class="btn-primary ml-2 px-4 py-1.5 rounded-lg text-sm font-semibold active:scale-95"
         aria-label="Download CV"
       >
         Download CV
@@ -60,7 +56,23 @@ const navLinks = [
     <!-- Mobile: ThemeToggle + Hamburger -->
     <div class="flex md:hidden items-center gap-2">
       <ThemeToggle />
-      <MobileMenu navLinks={navLinks} resumeUrl={meta.resumeUrl} />
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu-drawer"
+        class="icon-link p-2 rounded-md"
+      >
+        <svg id="hamburger-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
     </div>
   </div>
 </header>
+
+<!-- Rendered outside <header> so backdrop-filter doesn't trap fixed positioning -->
+<MobileMenu navLinks={navLinks} resumeUrl={meta.resumeUrl} />

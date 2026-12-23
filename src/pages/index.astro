@@ -6,10 +6,29 @@ import Experience from '../components/sections/Experience.astro';
 import Skills from '../components/sections/Skills.astro';
 import Certifications from '../components/sections/Certifications.astro';
 import Contact from '../components/sections/Contact.astro';
-import { meta } from '../data/portfolio.ts';
+import { meta, education } from '../data/portfolio.ts';
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: meta.fullName,
+  alternateName: meta.name,
+  jobTitle: meta.title,
+  url: Astro.site?.toString() ?? 'https://ammars.me/',
+  sameAs: [meta.linkedin, meta.github],
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: education[0].institution,
+  },
+  homeLocation: {
+    '@type': 'Place',
+    name: meta.location,
+  },
+};
 ---
 
-<BaseLayout title={`${meta.name} — ${meta.title}`} description={meta.tagline}>
+<BaseLayout title={`${meta.shortName} — ${meta.title}`} description={meta.tagline}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(personSchema)} />
   <Hero />
   <About />
   <Experience />

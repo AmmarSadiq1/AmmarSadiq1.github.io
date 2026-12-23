@@ -30,7 +30,7 @@ import { experiences } from '../../data/portfolio.ts';
         {experiences.map((exp, i) => (
           <article
             class="reveal relative pl-14 md:pl-24"
-            style={`transition-delay: ${i * 100}ms;`}
+            style={`--reveal-delay: ${i * 100}ms;`}
           >
             <!-- Timeline dot -->
             <div
@@ -50,10 +50,8 @@ import { experiences } from '../../data/portfolio.ts';
 
             <!-- Card -->
             <div
-              class="rounded-xl border p-6 md:p-8 transition-all duration-200"
+              class="card-hover rounded-xl border p-6 md:p-8"
               style="background: var(--bg-surface); border-color: var(--border);"
-              onmouseover="this.style.borderColor='var(--accent-dim)'; this.style.transform='translateY(-2px)'"
-              onmouseout="this.style.borderColor='var(--border)'; this.style.transform='translateY(0)'"
             >
               <!-- Header row -->
               <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
@@ -81,7 +79,7 @@ import { experiences } from '../../data/portfolio.ts';
               <!-- Bullet list -->
               <ul
                 class="space-y-2 mb-5 pl-4"
-                style="border-left: 2px solid var(--accent-dim);"
+                style="border-left: 2px solid var(--accent-border);"
               >
                 {exp.bullets.map(bullet => (
                   <li class="text-sm" style="color: var(--text-muted); line-height: 1.6;">{bullet}</li>

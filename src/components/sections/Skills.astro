@@ -16,14 +16,12 @@ import { skills } from '../../data/portfolio.ts';
       <div class="w-12 h-0.5 mt-4 mb-12" style="background: var(--accent);"></div>
     </div>
 
-    <!-- Skills grid: 2 col mobile, 4 col desktop -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+    <!-- Skills grid: 1 col mobile, 2 col tablet, 3 col desktop -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
       {skills.map((group, i) => (
         <article
-          class="reveal rounded-xl border p-6 transition-all duration-200"
-          style={`background: var(--bg-surface); border-color: var(--border); transition-delay: ${i * 60}ms;`}
-          onmouseover="this.style.borderColor='var(--accent-dim)'; this.style.transform='translateY(-2px)'"
-          onmouseout="this.style.borderColor='var(--border)'; this.style.transform='translateY(0)'"
+          class="reveal card-hover rounded-xl border p-6"
+          style={`background: var(--bg-surface); border-color: var(--border); --reveal-delay: ${i * 60}ms;`}
         >
           <!-- Card header -->
           <div class="flex items-center gap-2 mb-4">

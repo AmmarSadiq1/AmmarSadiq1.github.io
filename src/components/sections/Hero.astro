@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { meta } from '../../data/portfolio.ts';
 ---
 
@@ -44,18 +45,14 @@ import { meta } from '../../data/portfolio.ts';
           <a
             href={meta.resumeUrl}
             download
-            class="px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-150 active:scale-95"
-            style="background: var(--accent); color: var(--bg-base);"
+            class="btn-primary px-5 py-2.5 rounded-lg text-sm font-semibold active:scale-95"
             aria-label="Download CV"
           >
             Download CV
           </a>
           <a
             href="#contact"
-            class="px-5 py-2.5 rounded-lg text-sm font-semibold border transition-all duration-150 active:scale-95"
-            style="border-color: var(--accent); color: var(--accent);"
-            onmouseover="this.style.background='var(--accent-glow)'"
-            onmouseout="this.style.background='transparent'"
+            class="btn-outline px-5 py-2.5 rounded-lg text-sm font-semibold border active:scale-95"
           >
             Contact Me ↓
           </a>
@@ -68,10 +65,7 @@ import { meta } from '../../data/portfolio.ts';
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn profile"
-            class="p-2 rounded-md transition-colors duration-150"
-            style="color: var(--text-muted);"
-            onmouseover="this.style.color='var(--accent)'; this.style.background='var(--bg-subtle)'"
-            onmouseout="this.style.color='var(--text-muted)'; this.style.background='transparent'"
+            class="icon-link p-2 rounded-md"
           >
             <!-- LinkedIn icon -->
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -79,17 +73,14 @@ import { meta } from '../../data/portfolio.ts';
             </svg>
           </a>
 
-          <span class="text-sm px-2" style="color: var(--border);">·</span>
+          <span class="text-sm px-2" style="color: var(--border);" aria-hidden="true">·</span>
 
           <a
             href={meta.github}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub profile"
-            class="p-2 rounded-md transition-colors duration-150"
-            style="color: var(--text-muted);"
-            onmouseover="this.style.color='var(--accent)'; this.style.background='var(--bg-subtle)'"
-            onmouseout="this.style.color='var(--text-muted)'; this.style.background='transparent'"
+            class="icon-link p-2 rounded-md"
           >
             <!-- GitHub icon -->
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -97,15 +88,12 @@ import { meta } from '../../data/portfolio.ts';
             </svg>
           </a>
 
-          <span class="text-sm px-2" style="color: var(--border);">·</span>
+          <span class="text-sm px-2" style="color: var(--border);" aria-hidden="true">·</span>
 
           <a
             href={`mailto:${meta.email}`}
             aria-label="Send email"
-            class="p-2 rounded-md transition-colors duration-150"
-            style="color: var(--text-muted);"
-            onmouseover="this.style.color='var(--accent)'; this.style.background='var(--bg-subtle)'"
-            onmouseout="this.style.color='var(--text-muted)'; this.style.background='transparent'"
+            class="icon-link p-2 rounded-md"
           >
             <!-- Email icon -->
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -121,13 +109,15 @@ import { meta } from '../../data/portfolio.ts';
         <div class="relative">
           <div
             class="w-44 h-44 md:w-52 md:h-52 rounded-full overflow-hidden"
-            style="ring: 2px solid var(--accent); outline: 2px solid var(--accent); outline-offset: 4px; background: var(--bg-subtle);"
+            style="outline: 2px solid var(--accent); outline-offset: 4px; background: var(--bg-subtle);"
           >
-            <img
-              src="/assets/profile.jpg"
-              alt="Muhammad Ammar Sadiq — profile photo placeholder"
-              width="208"
-              height="208"
+            <Image
+              src={meta.avatar}
+              alt={`Portrait of ${meta.fullName}`}
+              width={416}
+              height={416}
+              format="webp"
+              quality={82}
               loading="eager"
               decoding="async"
               class="w-full h-full object-cover"
@@ -144,10 +134,15 @@ import { meta } from '../../data/portfolio.ts';
     </div>
 
     <!-- Scroll indicator -->
-    <div class="flex justify-center mt-16" aria-hidden="true">
-      <a href="#about" class="flex flex-col items-center gap-2 transition-opacity duration-200" style="color: var(--text-muted); opacity: 0.6;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'">
+    <div class="flex justify-center mt-16">
+      <a
+        href="#about"
+        aria-label="Scroll to About section"
+        class="scroll-cue flex flex-col items-center gap-2 rounded-md px-2 py-1"
+      >
         <span class="font-mono text-xs tracking-widest uppercase">scroll</span>
         <svg
+          class="scroll-cue-arrow"
           xmlns="http://www.w3.org/2000/svg"
           width="16"
           height="16"
@@ -157,7 +152,6 @@ import { meta } from '../../data/portfolio.ts';
           stroke-width="2"
           stroke-linecap="round"
           stroke-linejoin="round"
-          style="animation: bounce 2s infinite;"
           aria-hidden="true"
         >
           <polyline points="6 9 12 15 18 9"/>
@@ -168,6 +162,11 @@ import { meta } from '../../data/portfolio.ts';
 </section>
 
 <style>
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-cue-arrow {
+      animation: bounce 2s infinite;
+    }
+  }
   @keyframes bounce {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(5px); }

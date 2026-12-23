@@ -7,9 +7,8 @@ const uid = randomUUID().slice(0, 8);
 
 <button
   data-theme-toggle={uid}
-  aria-label="Toggle light/dark mode"
-  class="theme-toggle-btn relative p-2 rounded-md transition-colors duration-150"
-  style="color: var(--text-muted);"
+  aria-label="Switch to light mode"
+  class="theme-toggle-btn icon-link relative p-2 rounded-md"
   type="button"
 >
   <!-- Sun icon (shown in dark mode — clicking switches to light) -->
@@ -59,7 +58,7 @@ const uid = randomUUID().slice(0, 8);
 
 <script>
   function initAllThemeToggles() {
-    // Sync all icon pairs to current theme
+    // Sync all icon pairs and aria-labels to current theme
     function syncIcons() {
       const isLight = document.documentElement.classList.contains('light');
       document.querySelectorAll<SVGElement>('[data-icon-sun]').forEach(el => {
@@ -67,6 +66,10 @@ const uid = randomUUID().slice(0, 8);
       });
       document.querySelectorAll<SVGElement>('[data-icon-moon]').forEach(el => {
         el.style.opacity = isLight ? '1' : '0';
+      });
+      const label = isLight ? 'Switch to dark mode' : 'Switch to light mode';
+      document.querySelectorAll<HTMLButtonElement>('.theme-toggle-btn').forEach(btn => {
+        btn.setAttribute('aria-label', label);
       });
     }
 
@@ -76,7 +79,11 @@ const uid = randomUUID().slice(0, 8);
       btn.dataset.themeToggleInit = '1';
       btn.addEventListener('click', () => {
         const isLight = document.documentElement.classList.toggle('light');
-        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        try {
+          localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        } catch {
+          // Ignore storage errors (e.g. restricted privacy contexts)
+        }
         syncIcons();
       });
     });

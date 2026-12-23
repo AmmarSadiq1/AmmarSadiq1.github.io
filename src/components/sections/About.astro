@@ -21,7 +21,7 @@ import { about, stats, education } from '../../data/portfolio.ts';
 
       <!-- Left: Bio text + Education -->
       <div class="flex-1">
-        <div class="reveal" style="transition-delay: 100ms;">
+        <div class="reveal" style="--reveal-delay: 100ms;">
           {about.trim().split('\n').filter(p => p.trim()).map(para => (
             <p class="mb-4" style="color: var(--text-primary); font-size: 1.0625rem; line-height: 1.8;">
               {para.trim()}
@@ -33,7 +33,7 @@ import { about, stats, education } from '../../data/portfolio.ts';
         {education.map((edu, i) => (
           <div
             class="reveal mt-8 p-5 rounded-xl border"
-            style={`background: var(--bg-surface); border-color: var(--border); transition-delay: ${200 + i * 100}ms;`}
+            style={`background: var(--bg-surface); border-color: var(--border); --reveal-delay: ${200 + i * 100}ms;`}
           >
             <div class="flex items-start gap-3">
               <div class="mt-0.5 w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: var(--accent-dim);">
@@ -57,15 +57,15 @@ import { about, stats, education } from '../../data/portfolio.ts';
       </div>
 
       <!-- Right: Stat cards -->
-      <div class="md:w-80 grid grid-cols-2 gap-4 md:gap-5 content-start">
+      <div class="md:w-[22rem] grid grid-cols-2 gap-4 md:gap-5 content-start">
         {stats.map((stat, i) => (
           <article
-            class="reveal p-6 rounded-xl border text-center"
-            style={`background: var(--bg-surface); border-color: var(--border); transition-delay: ${100 + i * 80}ms;`}
+            class="reveal p-5 rounded-xl border text-center"
+            style={`background: var(--bg-surface); border-color: var(--border); --reveal-delay: ${100 + i * 80}ms;`}
           >
             <p
               class="font-display font-bold"
-              style="font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--accent); line-height: 1.1;"
+              style="font-size: clamp(1.5rem, 2.4vw, 2rem); color: var(--accent); line-height: 1.1;"
             >
               {stat.value}
             </p>
